@@ -10,7 +10,7 @@ nav_order: 4
 
 ## Peer Review
 
-Conference reviewer:  ICRA 2027; CoRL 2026.
+Conference reviewer:  CVPR 2027; ICRA 2027; CoRL 2026.
 
 Workshop reviewer: Do Robots Need World Models at CoRL 2026; Trustworthy Embodied Foundation Models at RSS 2026; CompLearn at ICML 2026.
 
