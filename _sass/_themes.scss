@@ -248,7 +248,6 @@ h4,
 h5,
 h6,
 .navbar .nav-link,
-.publications .title,
 .card-title {
   text-transform: capitalize;
 }
@@ -490,6 +489,26 @@ body .publications ol.bibliography > li .author a {
 body .publications ol.bibliography > li .author > em {
   font-style: normal;
   font-weight: 700;
+}
+
+// Shortened author lists (bib field author_keep) wrap names in spans, so restate the
+// direct-child .author styles for the self name and the "…" / "show less" toggles.
+body .publications ol.bibliography > li .author [data-author-list] em {
+  border-bottom: 1px solid;
+  font-style: normal;
+  font-weight: 700;
+}
+
+body .publications ol.bibliography > li .author [data-author-list] .more-authors {
+  color: var(--global-text-color-light);
+  border-bottom: 1px dashed var(--global-text-color-light);
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    color: var(--global-text-color);
+    border-bottom-color: var(--global-text-color);
+  }
 }
 
 .publications {
