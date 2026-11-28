@@ -509,6 +509,10 @@ body .publications ol.bibliography > li .author [data-author-list] .more-authors
     color: var(--global-text-color);
     border-bottom-color: var(--global-text-color);
   }
+
+  &.author-gap {
+    border-bottom: 0;
+  }
 }
 
 .publications {

@@ -87,7 +87,7 @@
         {%- assign authors_short = '' -%}
         {%- assign authors_in_gap = false -%}
         {%- capture authors_gap -%}
-          <span class="more-authors" role="button" tabindex="0" title="show all {{ author_array_size }} authors" data-author-toggle>…</span>
+          <span class="more-authors author-gap" role="button" tabindex="0" title="show all {{ author_array_size }} authors" data-author-toggle>…</span>
         {%- endcapture -%}
         {%- for author in entry.author_array -%}
           {%- assign author_is_self = false -%}

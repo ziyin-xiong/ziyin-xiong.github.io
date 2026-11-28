@@ -41,14 +41,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/bib.liquid
     upstream_sha256: f3c547969ef76219ca1eb21df09dce5a3daf32a1f491b1586f68e3213fa35f53
-    local_sha256: 2addbe05903870d0089ee5194076e5a8b22ef4aab57c6ca1f468e506933a8369
+    local_sha256: b95bd348b5d348bb09a67d75dd2e0077151660d182318c2938484d9f026d7687
     acknowledged_at: "2026-11-28"
   _sass/_themes.scss:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _sass/_themes.scss
     upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
-    local_sha256: 9cd15ab1fc997e53ead6cb9807b59f503844c0416685c3fa90f3d42fa34d7a2d
+    local_sha256: 97ccf1efb4a4b00d2cf615ec5bb81ef8f9363f70d6d4473f0a481a5e5c4989f4
     acknowledged_at: "2026-09-25"
   _sass/_variables.scss:
     owner: al_folio_core
