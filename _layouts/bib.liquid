@@ -74,6 +74,71 @@
         {% assign author_array_limit = site.max_author_limit %}
       {% endif %}
 
+      {% if entry.author_keep %}
+        {% comment %}
+          author_keep = {F,L}: show the first F authors, me, and the last L authors, with each skipped run
+          collapsed to a clickable "…". Clicking any "…" shows the full list; "show less" collapses it again.
+        {% endcomment %}
+        {%- assign author_keep = entry.author_keep | split: ',' -%}
+        {%- assign author_keep_first = author_keep[0] | plus: 0 | at_least: 1 -%}
+        {%- assign author_keep_last = author_keep[1] | plus: 0 | at_least: 1 -%}
+        {%- assign author_keep_last_start = author_array_size | minus: author_keep_last -%}
+        {%- assign authors_full = '' -%}
+        {%- assign authors_short = '' -%}
+        {%- assign authors_in_gap = false -%}
+        {%- capture authors_gap -%}
+          <span class="more-authors" role="button" tabindex="0" title="show all {{ author_array_size }} authors" data-author-toggle>…</span>
+        {%- endcapture -%}
+        {%- for author in entry.author_array -%}
+          {%- assign author_is_self = false -%}
+          {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+          {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+          {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+            {%- assign author_is_self = true -%}
+          {%- endif -%}
+          {%- assign coauthor_url = null -%}
+          {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+          {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+            {%- if coauthor.firstname contains author.first -%}
+              {%- assign coauthor_url = coauthor.url -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- capture author_html -%}
+            {%- if author_is_self -%}
+              <em>{{ author.first }} {{ author_last_html }}</em>
+            {%- elsif coauthor_url -%}
+              <a href="{{ coauthor_url }}">{{ author.first }} {{ author_last_html }}</a>
+            {%- else -%}
+              {{ author.first }} {{ author_last_html }}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- assign author_sep = '' -%}
+          {%- unless forloop.first -%}{%- assign author_sep = ', ' -%}{%- endunless -%}
+          {%- if forloop.last and forloop.length > 1 -%}{%- assign author_sep = author_sep | append: 'and ' -%}{%- endif -%}
+          {%- assign authors_full = authors_full | append: author_sep | append: author_html -%}
+          {%- if forloop.index0 < author_keep_first or forloop.index0 >= author_keep_last_start or author_is_self -%}
+            {%- if authors_in_gap -%}
+              {%- assign authors_short = authors_short | append: ', ' | append: authors_gap -%}
+              {%- assign authors_in_gap = false -%}
+            {%- endif -%}
+            {%- assign authors_short = authors_short | append: author_sep | append: author_html -%}
+          {%- else -%}
+            {%- assign authors_in_gap = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <span
+          data-author-list
+          onclick="if (event.target.closest('[data-author-toggle]')) { this.querySelectorAll(':scope > span').forEach(function (s) { s.hidden = !s.hidden; }); }"
+          onkeydown="if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-author-toggle]')) { event.preventDefault(); event.target.click(); }"
+        >
+          <span>{{ authors_short }}</span>
+          <span hidden>
+            {{- authors_full }}
+            <span class="more-authors" role="button" tabindex="0" title="show fewer authors" data-author-toggle>show less</span>
+          </span>
+        </span>
+      {% else %}
       {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
@@ -151,6 +216,7 @@
         >
           {{- more_authors_hide -}}
         </span>
+      {% endif %}
       {% endif %}
       {% if entry.annotation %}
         <i
