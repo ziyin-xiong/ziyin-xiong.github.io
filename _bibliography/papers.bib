@@ -27,6 +27,34 @@
   website   = {https://ziyin-xiong.github.io/geomvla.io/}
 }
 
+@inproceedings{xiong2025ag2x2,
+  abbr       = {IROS 2025},
+  title      = {Ag2x2: Robust Agent-Agnostic Visual Representations for Zero-Shot Bimanual Manipulation},
+  author     = {Xiong*, Ziyin and Chen*, Yinghan and Li, Puhao and Zhu, Yixin and Liu, Tengyu and Huang, Siyuan},
+  booktitle  = {IEEE/RSJ International Conference on Intelligent Robots and Systems},
+  year       = {2025},
+  abstract   = {We present Ag2x2, a framework that advances the autonomous acquisition of bimanual manipulation skills through agent-agnostic and coordination-aware visual representations that jointly encode object and hand motion patterns.},
+  arxiv      = {2507.19817},
+  code       = {https://github.com/ziyin-xiong/Ag2x2},
+  preview    = {ag2x2.png},
+  selected   = {true},
+  website    = {https://ziyin-xiong.github.io/ag2x2.github.io/}
+}
+
+@inproceedings{dahiya2026decomposing,
+  abbr            = {RSS 2026 Workshop},
+  title           = {Decomposing VAM Uncertainty: Training-Free and Supervised Probes for Robot Failure Detection},
+  author          = {Dahiya*, Liza and Xiong*, Ziyin and Kumar, Naman and Bajcsy, Andrea},
+  booktitle       = {RSS Workshop on Trustworthy Embodied Foundation Models},
+  year            = {2026},
+  additional_info = {, **Oral**},
+  note            = {Also accepted to the RSS Workshop on Rethinking Safety},
+  abstract        = {Video-action models (VAMs) predict both robot actions and the future observations these actions should produce, but they give no signal of when they will fail. Diffusion-based VAMs offer a training-free signal: the disagreement among samples denoised from different random seeds. We study what this disagreement tells us about failures in Cosmos Policy. We measure it separately for actions and for predicted future states, and at two denoising stages, and we test it against step-matched behavioral baselines, temporal controls, supervised latent probes, and a closed-loop replanning study. We find four results. (1) The readout matters: future-state disagreement read before the last denoising step separates RoboCasa object drops from successes at the same step with AUROC 0.73 (95\% CI [0.46, 0.87] over scenes), while action disagreement is at chance. (2) The signal identifies failure-prone scenes, not upcoming failures: moving or removing the failure onset does not lower its AUROC, and 97\% of the variance in its episode mean lies between scenes. (3) Supervised probes show the opposite pattern: they are far more accurate in distribution (AUROC up to 0.99), but under LIBERO-Pro perturbations they keep predicting the success rate of their training data, while disagreement rises under a distractor. (4) Replanning based on the signal keeps the policy's success rate (75.3\% vs. 74.0\% over 150 paired episodes), while replanning at every step loses eight points. It does not raise success, because in hard states the policy's sampled actions usually all succeed or all fail. Denoising disagreement therefore shows where a policy is likely to fail, not when, and fixing these failures requires help from outside the policy rather than re-sampling the same policy.},
+  preview         = {vam_uncertainty.png},
+  selected        = {false},
+  website         = {https://ziyin-xiong.github.io/vam-uncertainty.io/}
+}
+
 @misc{yamazaki2026eden,
   abbr            = {Under Review},
   title           = {Eden: One Task Definition from Simulation to Real Robots},
@@ -40,20 +68,6 @@
   preview         = {eden.png},
   selected        = {false},
   website         = {https://embodied-ai-nexus.github.io/Eden/}
-}
-
-@inproceedings{xiong2025ag2x2,
-  abbr       = {IROS 2025},
-  title      = {Ag2x2: Robust Agent-Agnostic Visual Representations for Zero-Shot Bimanual Manipulation},
-  author     = {Xiong*, Ziyin and Chen*, Yinghan and Li, Puhao and Zhu, Yixin and Liu, Tengyu and Huang, Siyuan},
-  booktitle  = {IEEE/RSJ International Conference on Intelligent Robots and Systems},
-  year       = {2025},
-  abstract   = {We present Ag2x2, a framework that advances the autonomous acquisition of bimanual manipulation skills through agent-agnostic and coordination-aware visual representations that jointly encode object and hand motion patterns.},
-  arxiv      = {2507.19817},
-  code       = {https://github.com/ziyin-xiong/Ag2x2},
-  preview    = {ag2x2.png},
-  selected   = {true},
-  website    = {https://ziyin-xiong.github.io/ag2x2.github.io/}
 }
 
 @inproceedings{liang2025adaptive,
