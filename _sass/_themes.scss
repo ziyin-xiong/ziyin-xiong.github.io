@@ -441,8 +441,8 @@ html[data-theme="dark"] .application-note {
 }
 
 .research-page .research-lead {
-  margin-bottom: 1.5rem;
-  font-size: 1.2rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
   line-height: 1.6;
 }
 
@@ -468,8 +468,11 @@ html[data-theme="dark"] .application-note {
   letter-spacing: 0;
 }
 
-// Research headings are full questions; show them as written instead of title-casing.
+// Research subsections are full questions: show them as written, sized closer to the body text.
 .research-page h2 {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  font-size: 1.15rem;
   text-transform: none;
 }
 
