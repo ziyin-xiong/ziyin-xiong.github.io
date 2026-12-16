@@ -140,6 +140,22 @@
   </script>
 {% endif %}
 
+<!-- Open full-URL links in a new tab. jekyll-link-attributes already does this for other hosts,
+     but it treats every link under site.url as internal, including this account's separate
+     project pages (e.g. /tact.io/). Site navigation uses relative links and stays in the same tab. -->
+<script>
+  document.addEventListener(
+    'click',
+    function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link || link.target || !/^(https?:)?\/\//i.test(link.getAttribute('href'))) return;
+      link.target = '_blank';
+      link.rel = (link.rel + ' noopener').trim();
+    },
+    true
+  );
+</script>
+
 {% if page.map %}
   <!-- GeoJSON support via Leaflet -->
   <link
