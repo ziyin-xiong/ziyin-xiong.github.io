@@ -468,6 +468,11 @@ html[data-theme="dark"] .application-note {
   letter-spacing: 0;
 }
 
+// Research headings are full questions; show them as written instead of title-casing.
+.research-page h2 {
+  text-transform: none;
+}
+
 body .publications ol.bibliography > li .author a {
   color: inherit;
   border-bottom: 0;
