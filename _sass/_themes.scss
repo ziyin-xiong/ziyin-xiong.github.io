@@ -226,6 +226,7 @@ html[data-theme-setting="light"] {
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
+  font-weight: 400; // the base theme's 300 (light) made body text look thin and pale
   line-height: 1.65;
 }
 
@@ -385,9 +386,14 @@ article:has(> .profile) {
   border-bottom: 1px solid var(--global-divider-color);
 
   a {
+    color: var(--global-link-color); // same as the links in the intro; the theme teal is too light on this background
     font-size: 0.92rem;
     font-weight: 650;
     text-decoration: none;
+
+    &:hover {
+      color: var(--global-link-hover-color);
+    }
   }
 }
 
@@ -474,6 +480,12 @@ html[data-theme="dark"] .application-note {
   padding-top: 1.25rem;
   font-size: 1.15rem;
   text-transform: none;
+}
+
+// The base theme's later `.publications ol.bibliography li .title { font-weight: bolder }` ties on
+// specificity and wins, so state the title weight with one more selector.
+body .publications ol.bibliography > li .title {
+  font-weight: 600;
 }
 
 body .publications ol.bibliography > li .author a {
@@ -568,7 +580,7 @@ body .publications ol.bibliography > li .author [data-author-list] .more-authors
       .title {
         margin-bottom: 0.35rem;
         font-size: 1.08rem;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 1.4;
       }
 
