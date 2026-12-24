@@ -482,6 +482,19 @@ html[data-theme="dark"] .application-note {
   text-transform: none;
 }
 
+// On the homepage the research paragraphs read as one block: no divider lines or extra gaps between them.
+.home-research.research-page {
+  .research-lead {
+    margin-bottom: 1rem;
+  }
+
+  > h2:not(:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 // The base theme's later `.publications ol.bibliography li .title { font-weight: bolder }` ties on
 // specificity and wins, so state the title weight with one more selector.
 body .publications ol.bibliography > li .title {

@@ -48,7 +48,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _sass/_themes.scss
     upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
-    local_sha256: 15a316354f97d90033a4c2d26c53e04b3e921fd2238c2a5a1265f513ea064964
+    local_sha256: 702753ba993f338b1b6db993b104b72d730d7974437d329936a4f6e0dd62722c
     acknowledged_at: "2026-09-25"
   _sass/_variables.scss:
     owner: al_folio_core
